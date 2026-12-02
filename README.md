@@ -4,8 +4,8 @@ Sample application from [*Ruby on Rails Tutorial: Learn Web Development with Rai
 
 ## Stack
 
-- Ruby 3.2+ (developed with 3.4.9)
-- Rails 8.1
+- Ruby 3.4.4–3.4.x (lockfile developed with 3.4.9)
+- Rails 8.x (lockfile currently resolves Rails 8.1.4.1)
 - SQLite (development/test), PostgreSQL (production)
 - Puma, Sprockets, Bootstrap 3.4.1, Turbo, CarrierWave, MiniMagick
 
@@ -13,7 +13,7 @@ Dependencies were updated from the original Rails 5.1 tutorial pins to remove kn
 
 ## Prerequisites
 
-- Ruby 3.2 or newer (RubyInstaller+Devkit on Windows)
+- Ruby 3.4.4 or newer in the 3.4 series (RubyInstaller+Devkit on Windows)
 - Bundler 2.x
 - SQLite 3
 - ImageMagick (optional in development; used by MiniMagick to resize micropost pictures)
@@ -37,6 +37,16 @@ Run the test suite:
 ```bash
 bin/rails test
 ```
+
+Check the locked gems against the Ruby security advisory database:
+
+```bash
+bundle exec bundler-audit check --update
+```
+
+Run the test suite and the security audit after changing dependencies. The
+project does not define a separate build command; `bin/rails assets:precompile`
+can be used when you need to verify asset compilation.
 
 Start the local server:
 
